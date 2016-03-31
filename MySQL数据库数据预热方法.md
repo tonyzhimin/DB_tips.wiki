@@ -45,3 +45,23 @@ MySQL5.5后默认存储引擎都是innodb。一般生产数据库重启之后，
 
 
 导出对应的SQL文件，然后启动后加载执行。
+
+
+
+人为SQL预热
+
+1. 加载主键索引
+
+select count(*) from tbl where no_index_col=0;
+
+2. 加载非主键索引
+
+select count(*) from tbl where index_col like “%0%”;
+
+3. 加载BLOB/TEXT列
+
+select count(*) from tbl where blob_col like “%0%”；
+
+4. 分段加载大表数据
+
+select count(*) from tbl where id between 1 and 10000000 and no_index_col=0;
